@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/AuthContext";
 
@@ -36,8 +36,12 @@ const LoginPage = () => {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const { login } = useAuth();
+  const { login, token, role } = useAuth();
   const navigate = useNavigate();
+
+  if (token) {
+    return <Navigate to={role === "doctor" ? "/doctor" : "/my-appointments"} replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();

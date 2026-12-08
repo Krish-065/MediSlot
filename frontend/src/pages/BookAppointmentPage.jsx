@@ -15,8 +15,8 @@ const TIME_SLOTS = [
   "02:30 PM",
 ];
 
-const CLINIC_BANNER =
-  "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80";
+const BOOK_HERO =
+  "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1600&q=80";
 
 const BookAppointmentPage = () => {
   const { token } = useAuth();
@@ -84,23 +84,28 @@ const BookAppointmentPage = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-        <div
-          className="h-36 bg-slate-900 px-8 flex flex-col justify-center text-white"
-          style={{
-            backgroundImage: `linear-gradient(to right, rgba(15, 23, 42, 0.88), rgba(13, 148, 136, 0.72)), url(${CLINIC_BANNER})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <h1 className="text-2xl sm:text-3xl font-extrabold">Book an Appointment</h1>
-          <p className="text-sm sm:text-base text-slate-200 mt-1">
+    <div className="min-h-[calc(100vh-68px)] bg-gradient-to-br from-slate-50 via-teal-50/40 to-blue-50/40">
+      <div
+        className="bg-slate-900 text-white"
+        style={{
+          backgroundImage: `linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(13, 148, 136, 0.72)), url(${BOOK_HERO})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="max-w-4xl mx-auto px-6 py-10">
+          <span className="inline-block px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/30 text-teal-200 text-xs font-bold uppercase tracking-wider mb-2">
+            Schedule Consultation
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight">Book an Appointment</h1>
+          <p className="text-slate-200 text-sm sm:text-base mt-1">
             Select your specialist, preferred date, time slot, and visit type.
           </p>
         </div>
+      </div>
 
-        <div className="p-6 sm:p-8">
+      <div className="max-w-4xl mx-auto px-6 py-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           {confirmation && (
             <div className="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-base font-semibold">
               {confirmation}
